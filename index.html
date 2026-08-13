@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08110e">
+  <meta name="description" content="Современная русскоязычная презентация о природной среде и домашнем уходе за Begonia melanobullata.">
+  <title>Begonia melanobullata — природа и домашний уход</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2308110e'/%3E%3Cpath d='M18 43C13 25 24 12 47 14c2 22-10 34-29 29Z' fill='%23c9f45a'/%3E%3Cpath d='M20 42c8-9 15-16 25-25' stroke='%2308110e' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --ink: #eef3e9;
+      --muted: #aebbb0;
+      --night: #08110e;
+      --night-2: #101b16;
+      --lime: #c9f45a;
+      --coral: #ff745b;
+      --mist: #dfe8dc;
+      --line: rgba(238, 243, 233, .18);
+      --safe-x: clamp(24px, 5.6vw, 92px);
+      --safe-y: clamp(58px, 8vh, 94px);
+      --ease: cubic-bezier(.22, 1, .36, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--night); }
+    body {
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-underline-offset: .18em; }
+    button { font: inherit; }
+    em, .latin { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+
+    .deck { position: relative; width: 100%; height: 100%; isolation: isolate; }
+    .slide {
+      position: absolute;
+      inset: 0;
+      overflow: auto;
+      overscroll-behavior: contain;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(5%, 0, 0) scale(.985);
+      transition: opacity .5s var(--ease), transform .7s var(--ease), visibility 0s linear .7s;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(201, 244, 90, .08), transparent 32%),
+        var(--night);
+    }
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0) scale(1);
+      transition-delay: 0s;
+    }
+    .slide.previous { transform: translate3d(-4%, 0, 0) scale(.985); }
+    .slide-inner {
+      position: relative;
+      min-height: 100%;
+      padding: var(--safe-y) var(--safe-x) clamp(80px, 10vh, 112px);
+      z-index: 2;
+    }
+
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: clamp(16px, 3vh, 34px);
+      color: var(--lime);
+      font-size: clamp(11px, .95vw, 14px);
+      font-weight: 760;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .kicker::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+    .eyebrow { color: var(--muted); font-size: clamp(12px, 1vw, 15px); letter-spacing: .08em; text-transform: uppercase; }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 980px;
+      margin-bottom: 22px;
+      font-size: clamp(50px, 8.4vw, 132px);
+      font-weight: 780;
+      letter-spacing: -.07em;
+      line-height: .83;
+    }
+    h2 {
+      max-width: 980px;
+      margin-bottom: clamp(18px, 3vh, 34px);
+      font-size: clamp(36px, 5.8vw, 84px);
+      font-weight: 720;
+      letter-spacing: -.055em;
+      line-height: .92;
+    }
+    h3 { margin-bottom: 8px; font-size: clamp(17px, 1.45vw, 23px); line-height: 1.15; }
+    p { color: var(--muted); font-size: clamp(15px, 1.35vw, 20px); line-height: 1.48; }
+    .lead { max-width: 720px; color: var(--mist); font-size: clamp(18px, 1.75vw, 27px); line-height: 1.38; }
+    .accent { color: var(--lime); }
+    .coral { color: var(--coral); }
+    .small { font-size: clamp(12px, 1vw, 15px); }
+
+    .rule { height: 1px; margin: 20px 0; background: var(--line); }
+    .source-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: clamp(10px, .85vw, 13px);
+      letter-spacing: .04em;
+    }
+    .source-tag.field { color: var(--lime); border-color: rgba(201, 244, 90, .36); }
+    .source-tag.practice { color: #ffd0c8; border-color: rgba(255, 116, 91, .42); }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(340px, .98fr);
+      gap: clamp(34px, 6vw, 96px);
+      align-items: center;
+      min-height: calc(100vh - 180px);
+    }
+    .split.media-wide { grid-template-columns: minmax(340px, .82fr) minmax(0, 1.18fr); }
+    .copy { min-width: 0; }
+
+    .photo {
+      position: relative;
+      overflow: hidden;
+      min-height: min(68vh, 690px);
+      background: #14221b;
+    }
+    .photo.rounded { border-radius: clamp(18px, 2.5vw, 34px); }
+    .photo img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+    .photo.contain img { object-fit: contain; background: #edf0e8; }
+    .photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.13);
+      pointer-events: none;
+    }
+    .credit {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 13px;
+      z-index: 3;
+      color: rgba(255,255,255,.76);
+      font-size: 10px;
+      line-height: 1.25;
+      text-shadow: 0 1px 8px #000;
+    }
+
+    .hero { background: #020806; }
+    .hero .slide-inner { display: flex; align-items: flex-end; }
+    .hero-bg, .hero-shade { position: absolute; inset: 0; }
+    .hero-bg { width: 100%; height: 100%; object-fit: cover; object-position: center 48%; transform: scale(1.035); transition: transform 7s var(--ease); }
+    .active .hero-bg { transform: scale(1); }
+    .hero-shade {
+      background:
+        linear-gradient(90deg, rgba(3, 9, 6, .92) 0%, rgba(3, 9, 6, .48) 48%, rgba(3, 9, 6, .12) 100%),
+        linear-gradient(0deg, rgba(3, 9, 6, .78), transparent 48%);
+    }
+    .hero-copy { position: relative; z-index: 2; max-width: 1120px; padding-bottom: 1vh; }
+    .hero h1 { text-shadow: 0 10px 60px rgba(0,0,0,.48); }
+    .hero .lead { max-width: 610px; margin-bottom: 26px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: clamp(28px, 5vh, 58px);
+      border-top: 1px solid var(--line);
+    }
+    .metric { padding: 18px 22px 0 0; border-right: 1px solid var(--line); }
+    .metric:last-child { border-right: 0; padding-left: 22px; }
+    .metric + .metric { padding-left: 22px; }
+    .metric strong { display: block; margin-bottom: 6px; color: var(--ink); font-size: clamp(23px, 2.8vw, 42px); letter-spacing: -.04em; }
+    .metric span { color: var(--muted); font-size: clamp(11px, .95vw, 14px); line-height: 1.35; }
+
+    .facts { margin: 0; padding: 0; list-style: none; }
+    .facts li {
+      display: grid;
+      grid-template-columns: minmax(92px, .38fr) 1fr;
+      gap: 20px;
+      padding: 13px 0;
+      border-top: 1px solid var(--line);
+      color: var(--mist);
+      font-size: clamp(14px, 1.25vw, 19px);
+      line-height: 1.35;
+    }
+    .facts li:last-child { border-bottom: 1px solid var(--line); }
+    .facts b { color: var(--lime); font-size: .78em; letter-spacing: .08em; text-transform: uppercase; }
+
+    .bridge { margin-top: 26px; border-top: 1px solid var(--line); }
+    .bridge-row {
+      display: grid;
+      grid-template-columns: 1fr 28px 1fr;
+      gap: 14px;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .bridge-row span { color: var(--muted); font-size: clamp(13px, 1.1vw, 17px); }
+    .bridge-row strong { font-size: clamp(14px, 1.2vw, 18px); }
+    .bridge-row i { color: var(--lime); font-style: normal; text-align: center; }
+
+    .light-band { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 24px; background: var(--line); }
+    .light-sign { padding: 16px 18px; background: var(--night); }
+    .light-sign b { display: block; margin-bottom: 7px; color: var(--ink); }
+    .light-sign span { color: var(--muted); font-size: clamp(12px, 1vw, 15px); line-height: 1.35; }
+
+    .soil-layout { display: grid; grid-template-columns: .88fr 1.12fr; gap: clamp(30px, 5vw, 80px); align-items: center; }
+    .soil-visual { position: relative; }
+    .soil-ring {
+      width: min(52vh, 500px);
+      aspect-ratio: 1;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: conic-gradient(var(--coral) 0 35%, #9cbf73 35% 65%, #8b7965 65% 90%, var(--lime) 90% 100%);
+      box-shadow: 0 0 0 18px rgba(255,255,255,.025), 0 35px 90px rgba(0,0,0,.32);
+    }
+    .soil-ring::after { content: ""; position: absolute; inset: 20%; border-radius: 50%; background: var(--night); }
+    .soil-labels { position: absolute; inset: 0; display: grid; place-items: center; z-index: 2; text-align: center; }
+    .soil-labels strong { display: block; color: var(--lime); font-size: clamp(30px, 4vw, 58px); letter-spacing: -.05em; }
+    .soil-key { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 20px; margin-top: 24px; }
+    .soil-key span { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: clamp(11px, .9vw, 14px); }
+    .soil-key i { width: 9px; height: 9px; border-radius: 50%; background: var(--dot); }
+    .caution { margin-top: 20px; padding: 16px 18px; border-left: 3px solid var(--coral); background: rgba(255, 116, 91, .07); color: #ffd5cf; font-size: clamp(13px, 1.05vw, 16px); line-height: 1.42; }
+
+    .steps { counter-reset: step; margin: 20px 0 0; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 14px;
+      padding: 13px 0;
+      border-top: 1px solid var(--line);
+      color: var(--mist);
+      font-size: clamp(14px, 1.15vw, 18px);
+      line-height: 1.4;
+    }
+    .steps li::before {
+      content: "0" counter(step);
+      padding-top: 2px;
+      color: var(--lime);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+
+    .diagnosis { margin-top: 18px; border-top: 1px solid var(--line); }
+    .diagnosis-row {
+      display: grid;
+      grid-template-columns: minmax(120px, .42fr) 1fr 1.18fr;
+      gap: 22px;
+      padding: clamp(12px, 1.7vh, 18px) 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+    .diagnosis-row h3 { color: var(--ink); font-size: clamp(15px, 1.25vw, 19px); }
+    .diagnosis-row p { margin: 0; font-size: clamp(12px, 1vw, 15px); line-height: 1.38; }
+    .diagnosis-row .action { color: var(--mist); }
+
+    .pest-list { margin-top: 18px; }
+    .pest {
+      display: grid;
+      grid-template-columns: 46px minmax(110px, .4fr) 1fr;
+      gap: 18px;
+      padding: 15px 0;
+      border-top: 1px solid var(--line);
+      align-items: center;
+    }
+    .pest:last-child { border-bottom: 1px solid var(--line); }
+    .pest-icon { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--lime); }
+    .pest h3 { margin: 0; }
+    .pest p { margin: 0; font-size: clamp(12px, 1vw, 15px); }
+
+    .season-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 28px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .season { min-height: 205px; padding: 19px 20px; border-right: 1px solid var(--line); }
+    .season:last-child { border-right: 0; }
+    .season .num { color: var(--lime); font-size: 11px; letter-spacing: .1em; }
+    .season h3 { margin-top: 22px; }
+    .season p { font-size: clamp(12px, 1vw, 15px); }
+    .quick-check { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+
+    .source-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(32px, 6vw, 90px); }
+    .source-list { margin: 0; padding: 0; list-style: none; counter-reset: sources; }
+    .source-list li { counter-increment: sources; position: relative; padding: 11px 0 11px 34px; border-top: 1px solid var(--line); color: var(--muted); font-size: clamp(11px, .92vw, 14px); line-height: 1.35; }
+    .source-list li::before { content: "[" counter(sources) "]"; position: absolute; left: 0; color: var(--lime); }
+    .source-list li:last-child { border-bottom: 1px solid var(--line); }
+    .photo-strip { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; height: clamp(100px, 17vh, 190px); margin-bottom: 20px; }
+    .photo-strip img { width: 100%; height: 100%; object-fit: cover; }
+    .licenses { color: var(--muted); font-size: clamp(10px, .84vw, 13px); line-height: 1.45; }
+
+    .chrome { position: fixed; z-index: 30; pointer-events: none; }
+    .progress { top: 0; left: 0; width: 100%; height: 3px; background: rgba(255,255,255,.08); }
+    .progress > span { display: block; width: 7.69%; height: 100%; background: linear-gradient(90deg, var(--lime), var(--coral)); transition: width .6s var(--ease); }
+    .brand { top: 24px; left: var(--safe-x); color: rgba(238,243,233,.62); font-size: 10px; font-weight: 760; letter-spacing: .14em; text-transform: uppercase; }
+    .controls {
+      right: max(18px, env(safe-area-inset-right));
+      bottom: max(18px, env(safe-area-inset-bottom));
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+    .nav-btn, .print-btn {
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(238,243,233,.22);
+      border-radius: 50%;
+      color: var(--ink);
+      background: rgba(8,17,14,.74);
+      backdrop-filter: blur(14px);
+      cursor: pointer;
+      transition: background .2s ease, color .2s ease, transform .2s ease;
+    }
+    .nav-btn:hover, .print-btn:hover { color: var(--night); background: var(--lime); transform: translateY(-2px); }
+    .counter { min-width: 68px; text-align: center; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px; }
+    .print-btn { margin-left: 4px; font-size: 13px; }
+    .hint { left: var(--safe-x); bottom: 28px; color: rgba(238,243,233,.5); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s var(--ease), transform .75s var(--ease); }
+    .active .reveal { opacity: 1; transform: none; }
+    .active .reveal:nth-child(2) { transition-delay: .08s; }
+    .active .reveal:nth-child(3) { transition-delay: .16s; }
+    .active .reveal:nth-child(4) { transition-delay: .24s; }
+
+    @media (max-width: 920px) {
+      :root { --safe-x: 24px; --safe-y: 70px; }
+      .slide { overflow-y: auto; }
+      .slide-inner { padding-bottom: 94px; }
+      .split, .split.media-wide, .soil-layout, .source-grid { grid-template-columns: 1fr; min-height: auto; }
+      .split { align-items: start; }
+      .photo { min-height: 48vh; }
+      .photo.contain { min-height: 58vh; }
+      .metrics { grid-template-columns: 1fr 1fr 1fr; }
+      .season-grid { grid-template-columns: 1fr 1fr; }
+      .season:nth-child(2) { border-right: 0; }
+      .season:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .hero-shade { background: linear-gradient(0deg, rgba(3,9,6,.94), rgba(3,9,6,.22) 78%); }
+      .hero .slide-inner { align-items: flex-end; }
+      .hero h1 { font-size: clamp(50px, 14vw, 96px); }
+      .diagnosis-row { grid-template-columns: 1fr; gap: 6px; }
+      .pest { grid-template-columns: 42px 1fr; }
+      .pest p { grid-column: 2; }
+      .hint { display: none; }
+    }
+
+    @media (min-width: 921px) and (max-height: 950px) {
+      :root { --safe-y: 56px; }
+      .slide-inner { padding-bottom: 64px; }
+      h2 { max-width: 900px; margin-bottom: 18px; font-size: clamp(34px, 5.1vw, 72px); }
+      .lead { font-size: clamp(17px, 1.5vw, 22px); }
+      .kicker { margin-bottom: 18px; }
+      .split { min-height: calc(100vh - 220px); }
+      .photo { min-height: min(60vh, 570px); }
+      .photo.contain { min-height: min(64vh, 610px); }
+      .facts li, .steps li { padding-top: 10px; padding-bottom: 10px; }
+      .bridge-row { padding-top: 11px; padding-bottom: 11px; }
+      .caution { margin-top: 14px; padding: 12px 15px; }
+      .metrics { margin-top: 28px; }
+      .season { min-height: 180px; padding-top: 16px; padding-bottom: 14px; }
+      .season h3 { margin-top: 14px; }
+    }
+
+    @media (max-width: 560px) {
+      h2 { font-size: clamp(34px, 12vw, 56px); }
+      .soil-ring { width: min(82vw, 320px); }
+      .soil-labels strong { font-size: 32px; }
+      .hero-meta { max-width: 340px; }
+      .metrics { grid-template-columns: 1fr; }
+      .metric, .metric + .metric, .metric:last-child { padding: 13px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+      .facts li { grid-template-columns: 1fr; gap: 5px; }
+      .bridge-row { grid-template-columns: 1fr 20px 1fr; }
+      .light-band, .soil-key { grid-template-columns: 1fr; }
+      .season-grid { grid-template-columns: 1fr; }
+      .season { min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+      .controls { gap: 5px; }
+      .nav-btn, .print-btn { width: 40px; height: 40px; }
+      .counter { min-width: 52px; }
+      .brand { top: 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+
+    @media print {
+      @page { size: landscape; margin: 0; }
+      html, body { height: auto; overflow: visible; background: var(--night); }
+      body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .deck { height: auto; }
+      .slide, .slide.active, .slide.previous {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        page-break-after: always;
+        overflow: hidden;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        pointer-events: auto;
+      }
+      .slide:last-child { page-break-after: auto; }
+      .chrome { display: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" aria-label="Презентация о Begonia melanobullata">
+
+    <section class="slide hero active" data-title="Обложка" aria-hidden="false">
+      <img class="hero-bg" src="assets/lyon.webp" alt="Begonia melanobullata в ботаническом саду Лиона">
+      <div class="hero-shade"></div>
+      <div class="slide-inner">
+        <div class="hero-copy">
+          <div class="kicker reveal">Ботанический портрет · домашняя культура</div>
+          <h1 class="reveal"><span class="latin">Begonia</span><br><span class="latin accent">melanobullata</span></h1>
+          <p class="lead reveal">Как понять её каменный дом — и воспроизвести его в квартире без переувлажнения и ожогов.</p>
+          <div class="hero-meta reveal">
+            <span class="source-tag field">Северный Вьетнам</span>
+            <span class="source-tag field">300–400 м</span>
+            <span class="source-tag field">влажные известняковые утёсы</span>
+          </div>
+        </div>
+      </div>
+      <div class="credit">Фото: Metacladistics · Jardin botanique de Lyon · CC0 / Wikimedia Commons</div>
+    </section>
+
+    <section class="slide" data-title="Портрет вида" aria-hidden="true">
+      <div class="slide-inner">
+        <div class="split media-wide">
+          <div class="photo rounded reveal">
+            <img src="assets/species01.webp" alt="Верхняя и нижняя стороны листьев Begonia melanobullata">
+            <div class="credit">Фото: Peng Jingyi · CC BY-SA 3.0 / Wikimedia Commons</div>
+          </div>
+          <div class="copy">
+            <div class="kicker reveal">01 · Узнать растение</div>
+            <h2 class="reveal">Лист как<br><span class="accent">горный рельеф</span></h2>
+            <p class="lead reveal">Многолетняя корневищная бегония секции <span class="latin">Coelocentrum</span>. Её «чёрные пики» — конические буллы на верхней стороне листа.</p>
+            <div class="metrics reveal">
+              <div class="metric"><strong>13–21 см</strong><span>длина листовой пластинки</span></div>
+              <div class="metric"><strong>2–8 мм</strong><span>высота одной буллы</span></div>
+              <div class="metric"><strong>до 50 см</strong><span>ползучее корневище</span></div>
+            </div>
+            <p class="small reveal" style="margin-top:20px">Тёмно-бордовые буллы дали виду имя: <span class="latin">melano</span> — «чёрный», <span class="latin">bullata</span> — «пузырчатая». Источник: первоописание <a href="https://doi.org/10.1186/s40529-015-0089-3" target="_blank" rel="noopener">[1]</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Природный ареал" aria-hidden="true">
+      <div class="slide-inner">
+        <div class="split">
+          <div class="copy">
+            <div class="kicker reveal">02 · Природа</div>
+            <h2 class="reveal">Один регион.<br><span class="accent">Очень узкая ниша.</span></h2>
+            <p class="lead reveal">Эндемик района Тхатьан провинции Каобанг, недалеко от границы Вьетнама и Китая.</p>
+            <ul class="facts reveal">
+              <li><b>Координаты типа</b><span>22°31′23″ N · 106°20′41″ E</span></li>
+              <li><b>Рельеф</b><span>влажные утёсы и крутые известняковые склоны</span></li>
+              <li><b>Свет</b><span>полутень под пологом вечнозелёного широколиственного леса</span></li>
+              <li><b>Высота</b><span>300–400 м над уровнем моря</span></li>
+            </ul>
+            <div class="caution reveal"><b>Ключевой вывод:</b> «влажно» здесь не значит «застой воды». По трещинам известняка вода уходит быстро, а корневище получает кислород.</div>
+          </div>
+          <div class="photo contain rounded reveal">
+            <img src="assets/nature-fig7.webp" alt="Научная фототаблица Begonia melanobullata: местообитание, листья, цветки и плоды">
+            <div class="credit">Фото и таблица: Peng et al., 2015, Fig. 7 · CC BY 4.0 / SpringerOpen</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Микроклимат дома" aria-hidden="true">
+      <div class="slide-inner">
+        <div class="split media-wide">
+          <div class="photo rounded reveal">
+            <img src="assets/lyon.webp" alt="Экземпляр Begonia melanobullata во влажной экспозиции ботанического сада">
+            <div class="credit">Фото: Metacladistics · CC0 / Wikimedia Commons</div>
+          </div>
+          <div class="copy">
+            <div class="kicker reveal">03 · Перевод среды</div>
+            <h2 class="reveal">Скала →<br><span class="accent">подоконник</span></h2>
+            <p class="lead reveal">Домашний уход становится понятным, если переводить каждый природный сигнал в конкретную настройку.</p>
+            <div class="bridge reveal">
+              <div class="bridge-row"><span>известняковые трещины</span><i>→</i><strong>низкий широкий горшок + воздух в субстрате</strong></div>
+              <div class="bridge-row"><span>влажный лес</span><i>→</i><strong>60–80% RH, без мокрой плёнки на листьях</strong></div>
+              <div class="bridge-row"><span>полутень</span><i>→</i><strong>яркий рассеянный свет, без полуденного солнца</strong></div>
+              <div class="bridge-row"><span>открытый склон</span><i>→</i><strong>мягкое постоянное движение воздуха</strong></div>
+              <div class="bridge-row"><span>тропический лес</span><i>→</i><strong>18–26 °C; не охлаждать мокрые корни</strong></div>
+            </div>
+            <div class="source-tag practice reveal" style="margin-top:18px">Практические домашние ориентиры — настройка по реакции растения</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Освещение" aria-hidden="true">
+      <div class="slide-inner">
+        <div class="split">
+          <div class="copy">
+            <div class="kicker reveal">04 · Свет</div>
+            <h2 class="reveal">Ярко.<br><span class="accent">Но мягко.</span></h2>
+            <p class="lead reveal">Лучший старт — восточное/северо-восточное окно или белая LED‑лампа над растением.</p>
+            <ol class="steps reveal">
+              <li><span><b>80–150 PPFD</b> на уровне листьев — осторожный стартовый диапазон; при плотном росте и без побледнения можно постепенно подняться к ~200.</span></li>
+              <li><span><b>12–14 часов</b> в сутки на таймере. Для белой LED это примерно 5–10 тыс. люкс, но люкс — только грубый ориентир.</span></li>
+              <li><span>Южное окно — через тюль или в 0,5–1,5 м от стекла. Новое место осваивать ступенчато 7–10 дней.</span></li>
+            </ol>
+            <div class="light-band reveal">
+              <div class="light-sign"><b>Света мало</b><span>черешки тянутся, листья мельчают, новый рост редкий</span></div>
+              <div class="light-sign"><b>Света много</b><span>листья бледнеют, появляются сухие бронзовые пятна и перегрев</span></div>
+            </div>
+            <p class="small reveal" style="margin-top:16px">Опубликованного порога PPFD именно для этого вида нет. Диапазон основан на полузатенённом местообитании [1] и рекомендациях для комнатных бегоний/лиственных растений <a href="https://extension.umn.edu/planting-and-growing-guides/lighting-indoor-plants" target="_blank" rel="noopener">[4]</a>.</p>
+          </div>
+          <div class="photo rounded reveal">
+            <img src="assets/species02.webp" alt="Целое растение Begonia melanobullata с соцветием на чёрном фоне">
+            <div class="credit">Фото: Peng Jingyi · CC BY-SA 3.0 / Wikimedia Commons</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Почвенный анализ" aria-hidden="true">
+      <div class="slide-inner">
+        <div class="soil-layout">
+          <div class="soil-visual reveal">
+            <div class="soil-ring"></div>
+            <div class="soil-labels"><div><strong>35·30·25·10</strong><span class="small">объёмная смесь</span></div></div>
+            <div class="soil-key">
+              <span><i style="--dot:var(--coral)"></i>35% мелкая сосновая кора</span>
+              <span><i style="--dot:#9cbf73"></i>30% пемза / перлит</span>
+              <span><i style="--dot:#8b7965"></i>25% кокос / торф</span>
+              <span><i style="--dot:var(--lime)"></i>10% листовой гумус</span>
+            </div>
+          </div>
+          <div class="copy">
+            <div class="kicker reveal">05 · Почвенный анализ</div>
+            <h2 class="reveal">Камень —<br><span class="accent">не глина</span></h2>
+            <p class="lead reveal">В первоописании нет лабораторных значений pH, EC или гранулометрии. Есть надёжное экологическое свидетельство: влажный известняк с мгновенным дренажом.</p>
+            <ul class="facts reveal">
+              <li><b>Структура</b><span>крупнопористая, не слёживается; вода свободно выходит из отверстий</span></li>
+              <li><b>pH‑цель</b><span>практически 6,0–6,8; не нужно искусственно поднимать выше 7</span></li>
+              <li><b>Горшок</b><span>широкий и неглубокий, с множеством дренажных отверстий</span></li>
+              <li><b>Корневище</b><span>лежит на поверхности; заглубление повышает риск гнили</span></li>
+            </ul>
+            <div class="caution reveal"><b>Доломит — только после измерения.</b> Если смесь уже pH ≥ 6 и вода содержит кальций, добавка известняка не нужна. При pH &lt; 5,8 допустима малая пробная доза по инструкции производителя субстрата.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Полив и влажность" aria-hidden="true">
+      <div class="slide-inner">
+        <div class="split media-wide">
+          <div class="photo rounded reveal">
+            <img src="assets/cover.webp" alt="Молодые экземпляры Begonia melanobullata в горшках">
+            <div class="credit">Фото: Maberjay · CC0 / Wikimedia Commons</div>
+          </div>
+          <div class="copy">
+            <div class="kicker reveal">06 · Вода и воздух</div>
+            <h2 class="reveal">Равномерно<br><span class="accent">влажно</span> ≠ сыро</h2>
+            <ol class="steps reveal">
+              <li><span>Проверять пальцем и весом горшка. Поливать, когда верхние <b>1–2 см</b> подсохли, а горшок стал заметно легче.</span></li>
+              <li><span>Пролить водой комнатной температуры до выхода снизу; через 10 минут слить поддон.</span></li>
+              <li><span>Держать влажность воздуха около <b>60–80%</b>, но не опрыскивать регулярно: рельефный лист долго удерживает капли.</span></li>
+              <li><span>В прохладе и при слабом свете поливать реже. Чем меньше фотосинтез, тем медленнее растение расходует воду.</span></li>
+            </ol>
+            <div class="rule reveal"></div>
+            <p class="lead reveal"><span class="coral">Красный флаг:</span> мягкое темнеющее основание, запах сырости и постоянно тяжёлый горшок — действовать как при корневой гнили.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Подкормки" aria-hidden="true">
+      <div class="slide-inner">
+        <div class="split">
+          <div class="copy">
+            <div class="kicker reveal">07 · Питание</div>
+            <h2 class="reveal">Мало, но<br><span class="accent">регулярно</span></h2>
+            <p class="lead reveal">Корни на скале не встречают концентрированных солей. Домашняя стратегия — слабый полный раствор во время активного роста.</p>
+            <ul class="facts reveal">
+              <li><b>Формула</b><span>полное жидкое удобрение с микроэлементами; сбалансированное или близкое к 3‑1‑2</span></li>
+              <li><b>Доза</b><span>¼–½ нормы с этикетки раз в 2–3 недели по уже влажному субстрату</span></li>
+              <li><b>Пауза</b><span>4–6 недель после пересадки в питательную смесь; зимой не кормить без роста</span></li>
+              <li><b>Промывка</b><span>раз в 4–6 недель пролить чистой водой, чтобы вывести накопившиеся соли</span></li>
+            </ul>
+            <div class="caution reveal"><b>Признаки избытка:</b> белая корка, коричневые края, остановка молодых листьев. Сначала промыть субстрат и пересмотреть дозу, а не добавлять новое средство.</div>
+          </div>
+          <div class="photo rounded reveal">
+            <img src="assets/species03.webp" alt="Женский цветок Begonia melanobullata крупным планом">
+            <div class="credit">Фото: Peng Jingyi · CC BY-SA 3.0 / Wikimedia Commons</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Пересадка и размножение" aria-hidden="true">
+      <div class="slide-inner">
+        <div class="split media-wide">
+          <div class="photo rounded reveal">
+            <img src="assets/underside.webp" alt="Крупный контейнерный экземпляр Begonia melanobullata на выставке">
+            <div class="credit">Фото: Maberjay · CC0 / Wikimedia Commons</div>
+          </div>
+          <div class="copy">
+            <div class="kicker reveal">08 · Рост в доме</div>
+            <h2 class="reveal">Дайте корневищу<br><span class="accent">идти вширь</span></h2>
+            <p class="lead reveal">Пересадка нужна не по календарю, а когда корневище дошло до края, смесь уплотнилась или вода перестала проходить равномерно.</p>
+            <ol class="steps reveal">
+              <li><span>Новый горшок всего на <b>2–4 см шире</b>; лишний мокрый объём опаснее тесноты.</span></li>
+              <li><span>Положить корневище горизонтально на поверхность; корни прикрыть, точку роста не засыпать.</span></li>
+              <li><span>Размножать делением корневища или листовыми черенками. Тепло 22–25 °C, высокая влажность и ежедневное проветривание мини‑теплички.</span></li>
+              <li><span>После деления 5–7 дней без подкормок и без прямого солнца; субстрат лишь слегка влажный.</span></li>
+            </ol>
+            <div class="source-tag practice reveal" style="margin-top:18px">Лист и корневище легко повреждаются — работать чистым острым инструментом</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Болезни" aria-hidden="true">
+      <div class="slide-inner">
+        <div class="kicker reveal">09 · Болезни</div>
+        <h2 class="reveal">Сначала <span class="accent">симптом</span>.<br>Потом лечение.</h2>
+        <p class="lead reveal">У бегоний большинство проблем усиливают мокрые листья, застой воздуха, холодный переувлажнённый субстрат и заражённый посадочный материал.</p>
+        <div class="diagnosis reveal">
+          <div class="diagnosis-row">
+            <h3>Бактериальная пятнистость</h3>
+            <p>Водянистые пятна с жёлтым ореолом; лист отмирает постепенно.</p>
+            <p class="action"><b>Изолировать.</b> Удалить поражённые листья, прекратить верхний полив, продезинфицировать инструмент. Сильно поражённое растение утилизировать; не черенковать.</p>
+          </div>
+          <div class="diagnosis-row">
+            <h3>Ботритис / мучнистая роса</h3>
+            <p>Серый пыльный налёт и бурые пятна / белая «мука» на листе и цветоносах.</p>
+            <p class="action">Убрать мёртвые ткани, снизить конденсат, раздвинуть растения. Фунгицид — только зарегистрированный для комнатных бегоний и строго по этикетке.</p>
+          </div>
+          <div class="diagnosis-row">
+            <h3>Питиум / ризоктония</h3>
+            <p>Чёрное мягкое основание, гниющая шейка, внезапное падение растения.</p>
+            <p class="action">Срезать до здоровой ткани и переукоренить, если возможно. Старый субстрат выбросить, горшок вымыть и обеззаразить, полив уменьшить.</p>
+          </div>
+          <div class="diagnosis-row">
+            <h3>Вирусная инфекция</h3>
+            <p>Мозаика, кольца, сильная деформация, стойкая пестрота нового роста.</p>
+            <p class="action">Лечения нет. Изолировать и утилизировать растение; контролировать тлю и трипсов, не делить заражённый экземпляр.</p>
+          </div>
+        </div>
+        <p class="small reveal" style="margin-top:14px">Симптомы и базовые меры: Penn State Extension, «Begonia Diseases» <a href="https://extension.psu.edu/begonia-diseases" target="_blank" rel="noopener">[5]</a>.</p>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Вредители" aria-hidden="true">
+      <div class="slide-inner">
+        <div class="split">
+          <div class="copy">
+            <div class="kicker reveal">10 · Вредители</div>
+            <h2 class="reveal">Лупа лучше<br><span class="accent">угадывания</span></h2>
+            <p class="lead reveal">Осматривать нижнюю сторону листа, молодые свёрнутые листья и поверхность корневища раз в неделю.</p>
+            <div class="pest-list reveal">
+              <div class="pest"><div class="pest-icon">⌁</div><h3>Клещи</h3><p>Мелкая светлая «пыль», бронзовость, тонкая паутина. Изоляция, аккуратное промывание утром, затем подходящий акарицид/биоконтроль по этикетке.</p></div>
+              <div class="pest"><div class="pest-icon">↗</div><h3>Трипсы</h3><p>Серебристые штрихи, чёрные точки, деформация молодых листьев. Ловушки помогают обнаружить, но лечат растение и повторяют обработки по циклу вредителя.</p></div>
+              <div class="pest"><div class="pest-icon">●</div><h3>Мучнистый червец</h3><p>Белые ватные комочки у черешков и на корневище. Снять точечно ватной палочкой, затем применить средство, разрешённое для комнатных растений.</p></div>
+            </div>
+            <div class="caution reveal"><b>Всегда делать пробу на одном участке.</b> Волосистые рельефные листья чувствительны к маслам, спирту и концентрированному мылу.</div>
+          </div>
+          <div class="photo rounded reveal">
+            <img src="assets/species01.webp" alt="Здоровая текстура листа Begonia melanobullata для сравнения при диагностике">
+            <div class="credit">Здоровый эталон: Peng Jingyi · CC BY-SA 3.0 / Wikimedia Commons</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Сезонный ритм" aria-hidden="true">
+      <div class="slide-inner">
+        <div class="kicker reveal">11 · Ритм года</div>
+        <h2 class="reveal">Уход следует<br><span class="accent">за светом</span></h2>
+        <p class="lead reveal">В квартире важнее не месяц, а скорость нового роста и длина дня.</p>
+        <div class="season-grid reveal">
+          <div class="season"><span class="num">01 / СТАРТ РОСТА</span><h3>Весна</h3><p>Пересадка и деление. Постепенно вернуть регулярные подкормки и чаще проверять влагу.</p></div>
+          <div class="season"><span class="num">02 / МАКСИМУМ</span><h3>Лето</h3><p>Защита от полуденного солнца и перегрева. Больше воздуха, тщательнее контроль вредителей.</p></div>
+          <div class="season"><span class="num">03 / ТОРМОЖЕНИЕ</span><h3>Осень</h3><p>С падением света уменьшить питание и полив. Не оставлять мокрый горшок у холодного стекла.</p></div>
+          <div class="season"><span class="num">04 / СТАБИЛИЗАЦИЯ</span><h3>Зима</h3><p>LED 12–14 ч. Поливать реже; не кормить, если новый рост остановился.</p></div>
+        </div>
+        <div class="quick-check reveal">
+          <span class="source-tag">1 · верх смеси подсох?</span>
+          <span class="source-tag">2 · корневище твёрдое?</span>
+          <span class="source-tag">3 · нижняя сторона чистая?</span>
+          <span class="source-tag">4 · новый лист компактный?</span>
+          <span class="source-tag">5 · нет белой корки?</span>
+        </div>
+        <div class="photo-strip reveal" style="margin-top:22px; height:clamp(76px,12vh,130px)">
+          <img src="assets/species02.webp" alt="Begonia melanobullata — общий вид">
+          <img src="assets/species04.webp" alt="Begonia melanobullata — цветок">
+          <img src="assets/species05.webp" alt="Begonia melanobullata — плоды">
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Источники" aria-hidden="true">
+      <div class="slide-inner">
+        <div class="kicker reveal">12 · Проверяемость</div>
+        <h2 class="reveal">Источники<br><span class="accent">и фотографии</span></h2>
+        <div class="source-grid reveal">
+          <div>
+            <ol class="source-list">
+              <li>Peng, C.-I. et al. (2015). <a href="https://doi.org/10.1186/s40529-015-0089-3" target="_blank" rel="noopener">Six new species of Begonia from limestone areas in Northern Vietnam</a>. Botanical Studies 56:9. CC BY 4.0. Первоописание, ареал, морфология и фото местообитания.</li>
+              <li><a href="https://www.gbif.org/species/9367769" target="_blank" rel="noopener">GBIF Backbone Taxonomy: Begonia melanobullata</a>. Принятое название и авторство.</li>
+              <li><a href="https://plants.ces.ncsu.edu/plants/begonia-rex-types/" target="_blank" rel="noopener">NC State Extension — Begonia, Rex Types</a>. Рассеянный свет, влажный дренированный субстрат, высокая влажность, профилактика болезней.</li>
+              <li><a href="https://extension.umn.edu/planting-and-growing-guides/lighting-indoor-plants" target="_blank" rel="noopener">University of Minnesota Extension — Lighting for indoor plants</a>. PPFD, длительность и размещение LED‑освещения.</li>
+              <li><a href="https://extension.psu.edu/begonia-diseases" target="_blank" rel="noopener">Penn State Extension — Begonia Diseases</a>. Симптомы и управление бактериальной пятнистостью, Botrytis, мучнистой росой, Pythium, Rhizoctonia и вирусами.</li>
+            </ol>
+            <p class="small" style="margin-top:16px">Проверено 13 августа 2026. Численные домашние диапазоны — консервативные стартовые настройки, а не опубликованные видоспецифичные нормы; их корректируют по росту конкретного экземпляра.</p>
+          </div>
+          <div>
+            <div class="photo-strip">
+              <img src="assets/lyon.webp" alt="Begonia melanobullata в Лионе">
+              <img src="assets/species03.webp" alt="Цветок Begonia melanobullata">
+              <img src="assets/species05.webp" alt="Плоды Begonia melanobullata">
+            </div>
+            <div class="licenses">
+              <p><b>Фото природы:</b> Peng et al., 2015, Fig. 7 — <a href="https://doi.org/10.1186/s40529-015-0089-3" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+              <p><b>Выращивание дома/экс‑ситу:</b> Maberjay и Metacladistics — CC0; файлы <a href="https://commons.wikimedia.org/wiki/Category:Begonia_melanobullata" target="_blank" rel="noopener">Wikimedia Commons</a>.</p>
+              <p><b>Научная серия:</b> Peng Jingyi — <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY‑SA 3.0</a>, через Open Museum / Wikimedia Commons.</p>
+              <div class="caution"><b>Безопасность:</b> как и другие бегонии, растение содержит оксалаты; не давать питомцам и детям жевать корни и листья, сок смывать с кожи.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="chrome progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <div class="chrome brand">Botanical field note · 2026</div>
+  <div class="chrome hint">← → / пробел · свайп · P — печать</div>
+  <div class="chrome controls" aria-label="Навигация по презентации">
+    <button class="nav-btn" id="prevBtn" type="button" aria-label="Предыдущий слайд">←</button>
+    <div class="counter" aria-live="polite"><span id="currentNum">01</span> / <span id="totalNum">13</span></div>
+    <button class="nav-btn" id="nextBtn" type="button" aria-label="Следующий слайд">→</button>
+    <button class="print-btn" id="printBtn" type="button" aria-label="Печать или сохранение в PDF" title="Печать / PDF">P</button>
+  </div>
+
+  <script>
+    (() => {
+      const slides = [...document.querySelectorAll('.slide')];
+      const progressBar = document.getElementById('progressBar');
+      const currentNum = document.getElementById('currentNum');
+      const totalNum = document.getElementById('totalNum');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const printBtn = document.getElementById('printBtn');
+      const pad = n => String(n).padStart(2, '0');
+      let index = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+      let startX = null;
+      let wheelLock = false;
+
+      totalNum.textContent = pad(slides.length);
+
+      function render(updateHash = true) {
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('active', i === index);
+          slide.classList.toggle('previous', i < index);
+          slide.setAttribute('aria-hidden', i === index ? 'false' : 'true');
+          if (i === index) slide.scrollTop = 0;
+        });
+        currentNum.textContent = pad(index + 1);
+        progressBar.style.width = `${((index + 1) / slides.length) * 100}%`;
+        document.title = `${slides[index].dataset.title} — Begonia melanobullata`;
+        if (updateHash) history.replaceState(null, '', `#${index + 1}`);
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled = index === slides.length - 1;
+      }
+
+      function go(delta) {
+        const next = Math.max(0, Math.min(slides.length - 1, index + delta));
+        if (next !== index) { index = next; render(); }
+      }
+
+      prevBtn.addEventListener('click', () => go(-1));
+      nextBtn.addEventListener('click', () => go(1));
+      printBtn.addEventListener('click', () => window.print());
+
+      window.addEventListener('keydown', event => {
+        if (['ArrowRight', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); go(1); }
+        if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); go(-1); }
+        if (event.key === 'Home') { index = 0; render(); }
+        if (event.key === 'End') { index = slides.length - 1; render(); }
+        if (event.key.toLowerCase() === 'p') window.print();
+      });
+
+      window.addEventListener('hashchange', () => {
+        const requested = (parseInt(location.hash.slice(1), 10) || 1) - 1;
+        index = Math.max(0, Math.min(slides.length - 1, requested));
+        render(false);
+      });
+
+      window.addEventListener('pointerdown', event => { startX = event.clientX; }, { passive: true });
+      window.addEventListener('pointerup', event => {
+        if (startX === null) return;
+        const distance = event.clientX - startX;
+        if (Math.abs(distance) > 64) go(distance < 0 ? 1 : -1);
+        startX = null;
+      }, { passive: true });
+
+      window.addEventListener('wheel', event => {
+        if (wheelLock || Math.abs(event.deltaY) < 45) return;
+        const active = slides[index];
+        const canScrollDown = active.scrollTop + active.clientHeight < active.scrollHeight - 8;
+        const canScrollUp = active.scrollTop > 8;
+        if ((event.deltaY > 0 && canScrollDown) || (event.deltaY < 0 && canScrollUp)) return;
+        wheelLock = true;
+        go(event.deltaY > 0 ? 1 : -1);
+        setTimeout(() => { wheelLock = false; }, 650);
+      }, { passive: true });
+
+      render(false);
+    })();
+  </script>
+</body>
+</html>
